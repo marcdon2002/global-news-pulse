@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* shadcn base — provides its own component tokens; we override below */
+@import "shadcn/tailwind.css";
+
+/* dark variant selector for shadcn internals */
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   LIGHT THEME TOKENS — "Editorial Paper"
+   Direction: warm cream paper instead of stark white. Sepia-ink
+   foreground, deep ink-blue accent (newspaper aesthetic), antique
+   atlas globe (paper-blue ocean + warm tan land). Three surface
+   layers: bg (paper) < bg-elevated (header) < card (data surface).
+   Hue family: 75–85° (warm cream) for neutrals; 230° kept for
+   brand/accent so the dark/light theme pairing stays coherent.
+   ============================================================ */
+:root {
+  /* ── Surface layers ─── cream paper hierarchy ── */
+  --bg:               oklch(0.948 0.015 82);   /* base cream paper */
+  --bg-elevated:      oklch(0.968 0.012 82);   /* header / overlay layer */
+  --fg:               oklch(0.215 0.018 60);   /* warm sepia ink */
+  --fg-muted:         oklch(0.46  0.014 70);
+  --fg-subtle:        oklch(0.62  0.012 75);
+
+  --card:             oklch(0.988 0.008 85);   /* brightest layer — data surface */
+  --card-fg:          oklch(0.215 0.018 60);
+
+  --muted:            oklch(0.918 0.018 78);   /* recessed cream — pill tracks, hover */
+  --muted-fg:         oklch(0.48  0.014 70);
+
+  --popover:          oklch(0.988 0.008 85);
+  --popover-fg:       oklch(0.215 0.018 60);
+
+  --border:           oklch(0.855 0.014 75);   /* warm visible rule */
+  --border-strong:    oklch(0.77  0.018 70);
+  --input:            oklch(0.91  0.014 78);   /* slightly inset */
+  --ring:             oklch(0.50  0.16  230);
+
+  /* ── Brand / accent ─── ink blue on cream ── */
+  --primary:          oklch(0.48  0.17  230);
+  --primary-fg:       oklch(0.985 0.008 85);   /* warm "white" when text on primary */
+  --primary-hover:    oklch(0.42  0.18  230);
+
+  --secondary:        oklch(0.93  0.015 80);
+  --secondary-fg:     oklch(0.26  0.018 65);
+
+  --accent:           oklch(0.55  0.16  225);
+  --accent-soft:      oklch(0.905 0.04  220);
+  --accent-fg:        oklch(0.22  0.10  230);
+
+  /* ── Status (toned to harmonize with cream ground) ── */
+  --destructive:      oklch(0.55  0.18  25);
+  --destructive-soft: oklch(0.925 0.045 25);
+  --warning:          oklch(0.66  0.135 75);
+  --warning-soft:     oklch(0.935 0.05  75);
+  --success:          oklch(0.55  0.13  150);
+  --success-soft:     oklch(0.92  0.045 150);
+
+  /* ── Charts ─── slightly deeper so they read on cream ── */
+  --chart-1:          oklch(0.50 0.17 230);
+  --chart-2:          oklch(0.58 0.13 195);
+  --chart-3:          oklch(0.55 0.15 280);
+  --chart-4:          oklch(0.60 0.13 165);
+  --chart-5:          oklch(0.62 0.13 75);
+
+  /* ── Globe markers ── (saturation boosted so the cyan reads on the
+     textured day-Earth ocean and on warm landmass tones) */
+  --marker:           oklch(0.55 0.24 230);
+  --marker-hover:     oklch(0.45 0.24 230);
+  --marker-selected:  oklch(0.50 0.22 30);
+  --marker-loading:   oklch(0.78 0.05 220);
+  --marker-glow:      oklch(0.62 0.20 220 / 0.45);
+
+  /* ── Globe sphere ─── antique-atlas: tan land + paper-blue ocean ── */
+  --globe-ocean:      oklch(0.91 0.022 220);
+  --globe-land:       oklch(0.87 0.030 78);
+  --globe-grid:       oklch(0.74 0.018 65 / 0.55);
+  --globe-arc:        oklch(0.50 0.18 220);
+
+  /* ── Tone ── */
+  --tone-neg:         oklch(0.55 0.18 25);
+  --tone-neu:         oklch(0.62 0.014 75);
+  --tone-pos:         oklch(0.55 0.13 150);
+
+  /* ── Skeleton — warm too ── */
+  --skeleton:         oklch(0.91 0.018 80);
+  --skeleton-shine:   oklch(0.965 0.012 82);
+
+  /* ── Shadows ─── warm-tinted (sepia drop), not cool gray ── */
+  --shadow-xs: 0 1px 0 oklch(0.22 0.025 60 / 0.05);
+  --shadow-sm: 0 1px 2px oklch(0.22 0.025 60 / 0.06);
+
+  --radius-sm: 4px;
+  --radius:    6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* shadcn compatibility aliases — map to our tokens */
+  --background:          var(--bg);
+  --foreground:          var(--fg);
+  --card-foreground:     var(--card-fg);
+  --popover-foreground:  var(--popover-fg);
+  --primary-foreground:  var(--primary-fg);
+  --secondary-foreground: var(--secondary-fg);
+  --muted-foreground:    var(--muted-fg);
+  --accent-foreground:   var(--accent-fg);
+  --destructive-foreground: var(--primary-fg);
+}
+
+/* ============================================================
+   DARK THEME TOKENS — next-themes class: "dark" (default)
+   Also used by .dark class for shadcn component compatibility
+   ============================================================ */
+:root.dark,
+.dark {
+  --bg:               oklch(0.155 0.012 240);
+  --bg-elevated:      oklch(0.195 0.014 240);
+  --fg:               oklch(0.96  0.004 240);
+  --fg-muted:         oklch(0.72  0.010 240);
+  --fg-subtle:        oklch(0.55  0.012 240);
+
+  --card:             oklch(0.21  0.014 240);
+  --card-fg:          oklch(0.96  0.004 240);
+
+  --muted:            oklch(0.225 0.014 240);
+  --muted-fg:         oklch(0.68  0.010 240);
+
+  --popover:          oklch(0.215 0.014 240);
+  --popover-fg:       oklch(0.96  0.004 240);
+
+  --border:           oklch(0.32 0.014 240);
+  --border-strong:    oklch(0.40 0.014 240);
+  --input:            oklch(0.24  0.014 240);
+  --ring:             oklch(0.72  0.14  220);
+
+  --primary:          oklch(0.72  0.14  220);
+  --primary-fg:       oklch(0.14  0.012 240);
+  --primary-hover:    oklch(0.78  0.14  220);
+
+  --secondary:        oklch(0.24  0.014 240);
+  --secondary-fg:     oklch(0.92  0.006 240);
+
+  --accent:           oklch(0.72  0.14  220);
+  --accent-soft:      oklch(0.30  0.06  220);
+  --accent-fg:        oklch(0.92  0.04  220);
+
+  --destructive:      oklch(0.65  0.18  25);
+  --destructive-soft: oklch(0.30  0.08  25);
+  --warning:          oklch(0.78  0.14  75);
+  --warning-soft:     oklch(0.30  0.07  75);
+  --success:          oklch(0.70  0.13  150);
+  --success-soft:     oklch(0.27  0.06  150);
+
+  --chart-1:          oklch(0.72 0.14 220);
+  --chart-2:          oklch(0.78 0.13 195);
+  --chart-3:          oklch(0.70 0.15 280);
+  --chart-4:          oklch(0.74 0.12 165);
+  --chart-5:          oklch(0.78 0.13 85);
+
+  --marker:           oklch(0.78 0.20 220);
+  --marker-hover:     oklch(0.86 0.18 220);
+  --marker-selected:  oklch(0.72 0.22 30);
+  --marker-loading:   oklch(0.50 0.06 220);
+  --marker-glow:      oklch(0.75 0.22 220 / 0.55);
+
+  --globe-ocean:      oklch(0.18 0.022 235);
+  --globe-land:       oklch(0.26 0.020 230);
+  --globe-grid:       oklch(0.40 0.04 220 / 0.35);
+  --globe-arc:        oklch(0.78 0.14 220);
+
+  --tone-neg:         oklch(0.68 0.18 25);
+  --tone-neu:         oklch(0.72 0.012 240);
+  --tone-pos:         oklch(0.70 0.13 150);
+
+  --skeleton:         oklch(0.24 0.014 240);
+  --skeleton-shine:   oklch(0.30 0.014 240);
+
+  --shadow-xs: 0 1px 0 oklch(0 0 0 / 0.30);
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.40);
+
+  /* shadcn compatibility aliases */
+  --background:          var(--bg);
+  --foreground:          var(--fg);
+  --card-foreground:     var(--card-fg);
+  --popover-foreground:  var(--popover-fg);
+  --primary-foreground:  var(--primary-fg);
+  --secondary-foreground: var(--secondary-fg);
+  --muted-foreground:    var(--muted-fg);
+  --accent-foreground:   var(--accent-fg);
+  --destructive-foreground: oklch(0.985 0 0);
+}
+
+/* ============================================================
+   TAILWIND v4 @theme inline
+   Maps CSS vars → Tailwind utilities:
+   bg-bg, text-fg-muted, border-border-strong, bg-accent-soft, etc.
+   ============================================================ */
+@theme inline {
+  --color-bg:               var(--bg);
+  --color-bg-elevated:      var(--bg-elevated);
+  --color-fg:               var(--fg);
+  --color-fg-muted:         var(--fg-muted);
+  --color-fg-subtle:        var(--fg-subtle);
+
+  --color-card:             var(--card);
+  --color-card-fg:          var(--card-fg);
+
+  --color-muted:            var(--muted);
+  --color-muted-fg:         var(--muted-fg);
+
+  --color-popover:          var(--popover);
+  --color-popover-fg:       var(--popover-fg);
+
+  --color-border:           var(--border);
+  --color-border-strong:    var(--border-strong);
+  --color-input:            var(--input);
+  --color-ring:             var(--ring);
+
+  --color-primary:          var(--primary);
+  --color-primary-fg:       var(--primary-fg);
+  --color-primary-hover:    var(--primary-hover);
+
+  --color-secondary:        var(--secondary);
+  --color-secondary-fg:     var(--secondary-fg);
+
+  --color-accent:           var(--accent);
+  --color-accent-soft:      var(--accent-soft);
+  --color-accent-fg:        var(--accent-fg);
+
+  --color-destructive:      var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-warning:          var(--warning);
+  --color-warning-soft:     var(--warning-soft);
+  --color-success:          var(--success);
+  --color-success-soft:     var(--success-soft);
+
+  --color-chart-1:          var(--chart-1);
+  --color-chart-2:          var(--chart-2);
+  --color-chart-3:          var(--chart-3);
+  --color-chart-4:          var(--chart-4);
+  --color-chart-5:          var(--chart-5);
+
+  --color-marker:           var(--marker);
+  --color-marker-hover:     var(--marker-hover);
+  --color-marker-selected:  var(--marker-selected);
+  --color-marker-loading:   var(--marker-loading);
+  --color-marker-glow:      var(--marker-glow);
+
+  --color-globe-ocean:      var(--globe-ocean);
+  --color-globe-land:       var(--globe-land);
+  --color-globe-grid:       var(--globe-grid);
+  --color-globe-arc:        var(--globe-arc);
+
+  --color-tone-pos:         var(--tone-pos);
+  --color-tone-neu:         var(--tone-neu);
+  --color-tone-neg:         var(--tone-neg);
+
+  --color-skeleton:         var(--skeleton);
+  --color-skeleton-shine:   var(--skeleton-shine);
+
+  --radius-sm: var(--radius-sm);
+  --radius:    var(--radius);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--fg);
+  letter-spacing: -0.01em;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   GLOBAL UTILITIES
+   ============================================================ */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* Focus ring — double ring per design spec */
+.gnp-focusable:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-elevated), 0 0 0 4px var(--ring);
+}
+
+/* Skeleton shine animation */
+@keyframes gnp-shine {
+  0%   { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.gnp-skeleton {
+  background: linear-gradient(90deg, var(--skeleton) 0%, var(--skeleton-shine) 50%, var(--skeleton) 100%);
+  background-size: 200% 100%;
+  animation: gnp-shine 1.4s linear infinite;
+  border-radius: 4px;
+}
+
+/* Marker loading ring animation */
+@keyframes gnp-marker-ring {
+  0%   { transform: scale(1); opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* Pulse dot animation */
+@keyframes gnp-pulse {
+  0%   { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(2.6); opacity: 0; }
+}

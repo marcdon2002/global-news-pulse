@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+build/
+out/
+
+# Vite
+*.local
+.vite/
+node_modules/.vite/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ESLint / test cache
+.eslintcache
+coverage/
+*.lcov
+.nyc_output/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+._*
+
+# Env / secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Design handoff (design-tool exports, not part of the build)
+.design-handoff/
+
+# QA / debugging artefacts (browser-automation screenshots, traces)
+.qa/
