@@ -12,6 +12,18 @@ A real-time news intelligence dashboard. Pulls live article volume, sentiment, a
 
 ---
 
+## About this demo
+
+This repository is a **live demo built for an Agentic Coding lecture** to show how a non-trivial frontend project can be produced end-to-end with a coordinated **team of Claude agents** rather than a single chat session.
+
+- **One prompt** — a single high-level brief described the dashboard, the data source, the visual language, and the constraints.
+- **Five Claude teammates** — specialised agents (design / data layer / globe / charts / dashboard assembly) ran in parallel against a shared spec, each owning a slice of `src/` and committing into the same tree.
+- **Deterministic conventions** — [`CLAUDE.md`](./CLAUDE.md) and [`DESIGN_NOTES.md`](./DESIGN_NOTES.md) were the contract that kept the agents in sync: shared types, design tokens, file ownership boundaries, and a list of forbidden patterns (no mock data, no API keys, no auto-refresh under 60 s).
+
+The point of the demo is not the dashboard itself — it is the **handoff and orchestration pattern**: human-authored conventions, agent-authored implementation, type-safe seams between the slices.
+
+---
+
 ## Table of Contents
 
 - [What it Does](#what-it-does)
